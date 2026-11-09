@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react'
   프런트엔드 서버 / 백엔드 서버  2개의 서버가 가동중이므로 cors 문제 발생(아래 2개중 하나 선택해서 해결)
   1. 리액트에서 proxy 설정 해결
   vite.config.js 파일에서 proxy 설정하기
-  2.백엔드(스프리)에서 crossOrigin 설정
+  2.백엔드(스프링)에서 crossOrigin 설정
 */
 function App() {
   const [boards, setBoards] = useState([])
