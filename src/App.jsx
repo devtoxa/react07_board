@@ -1,4 +1,3 @@
-import './App.css'
 
 import BoardForm from './BoardForm'
 import BoardList from './BoardList'
@@ -36,13 +35,24 @@ function App() {
   }
   //삭제
   const deleteBoard = (targetNum) => {
-    axios.post(`/api/delete/${targetNum}`, {
+    axios.delete(`/api/delete/${targetNum}`, {
     })
       .then(res => {
         console.log(`삭제완료 : ${targetNum}`)
-        setBoards(boards.filter((board)=>(board.num != targetNum)))
+        setBoards(boards.filter((board) => (board.num != targetNum)))
       })
   }
+  const updateBoard = (updatedBoard) => {
+    alert(updatedBoard);
+    axios.put(`/api/update`, updatedBoard)
+      .then(res => {
+        console.log(`업데이트 완료 : ${updatedBoard.num}`)
+      })
+    const updateBoards = boards.map(board =>
+      board.num === updatedBoard.num ? updatedBoard : board
+    );
+    setBoards(updateBoards);
+  };
   useEffect(() => {
     listBoard()
   }, [])
@@ -52,7 +62,7 @@ function App() {
     <>
       <h2>React07_Board</h2>
       <BoardForm insertBoard={insertBoard} />
-      <BoardList boards={boards} deleteBoard={deleteBoard} />
+      <BoardList boards={boards} deleteBoard={deleteBoard} updateBoard={updateBoard} />
     </>
   )
 }
