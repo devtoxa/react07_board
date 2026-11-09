@@ -11,13 +11,13 @@ function BoardItem({ num, title, content, deleteBoard, updateBoard }) {
 
   }
   const handleCancel = () => {
-    setForm({ name: contact.name, phone: contact.phone, id: contact.id });
+    setForm({ num: num, title: title, content: content });
     setEdit(false);
   }
   const handleUpdate = (e) => {
     e.preventDefault();
     console.log(form);
-    updateBoard({ num: form.num, title: form.title, content: form.content });
+    updateBoard({ num: form.num, title: form, content: content });
     setEdit(false)
   }
   if (edit) {
